@@ -1,16 +1,27 @@
 from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate, migrate
 
 # Создали объект класса flask, для работы с веб-приложением (передаем базовый аргумент __name__)
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///flask.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
+migrate = Migrate(app, db)
 
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(64), unique=True, nullable=False)
     email = db.Column(db.String(128), unique=True, nullable=False)
+    uni = db.Column(db.String(64), nullable=False)
+    post = db.relationship('Post', backref='author', lazy='dynamic')
+
+class Post(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(100))
+    content = db.Column(db.Text)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+
 
 class Note(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -19,6 +30,9 @@ class Note(db.Model):
 
 @app.route("/")
 def index():
+    post = Post(title="Урок про бд", content="Миграция бд", user_id=1)
+    db.session.add(post)
+    db.session.commit()
     return render_template("index.html")
 
 # @app.route("/")
