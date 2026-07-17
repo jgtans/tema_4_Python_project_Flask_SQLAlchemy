@@ -96,7 +96,7 @@
 <tr><td>2</td><td><code>content</code></td><td>TEXT</td><td></td><td></td><td></td></tr>
 <tr><td>3</td><td><code>user_id</code></td><td>INTEGER</td><td></td><td></td><td></td></tr>
 </tbody></table></div>
-<h5 class="mt-4">📊 Данные (1 строк)</h5>
+<h5 class="mt-4">📊 Данные (2 строк)</h5>
 <div class="table-responsive">
 <table class="table table-sm table-striped table-bordered">
 <thead class="table-dark"><tr>
@@ -112,6 +112,56 @@
 <td>Миграция бд</td>
 <td>1</td>
 </tr>
+<tr>
+<td>2</td>
+<td>Урок про бд</td>
+<td>Миграция бд</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+</div></section>
+<section class="mb-5 card">
+<div class="card-header bg-primary text-white"><h3 class="mb-0">📊 group</h3></div>
+<div class="card-body">
+<h5 class="mt-3">📋 Схема таблицы</h5>
+<div class="table-responsive">
+<table class="table table-sm table-bordered table-hover">
+<thead class="table-light"><tr><th>#</th><th>Поле</th><th>Тип</th><th>Not Null</th><th>Значение по умолчанию</th><th>PK</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><code>id</code></td><td>INTEGER</td><td>✓</td><td></td><td>✓</td></tr>
+<tr><td>1</td><td><code>title</code></td><td>VARCHAR(100)</td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<h5 class="mt-4">📊 Данные (0 строк)</h5>
+<div class="table-responsive">
+<table class="table table-sm table-striped table-bordered">
+<thead class="table-dark"><tr>
+<th>id</th>
+<th>title</th>
+</tr></thead>
+<tbody>
+<tr><td colspan="2" class="text-center text-muted"><em>Нет данных</em></td></tr>
+</tbody></table></div>
+</div></section>
+<section class="mb-5 card">
+<div class="card-header bg-primary text-white"><h3 class="mb-0">📊 user_group</h3></div>
+<div class="card-body">
+<h5 class="mt-3">📋 Схема таблицы</h5>
+<div class="table-responsive">
+<table class="table table-sm table-bordered table-hover">
+<thead class="table-light"><tr><th>#</th><th>Поле</th><th>Тип</th><th>Not Null</th><th>Значение по умолчанию</th><th>PK</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><code>user_id</code></td><td>INTEGER</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td><code>group_id</code></td><td>INTEGER</td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<h5 class="mt-4">📊 Данные (0 строк)</h5>
+<div class="table-responsive">
+<table class="table table-sm table-striped table-bordered">
+<thead class="table-dark"><tr>
+<th>user_id</th>
+<th>group_id</th>
+</tr></thead>
+<tbody>
+<tr><td colspan="2" class="text-center text-muted"><em>Нет данных</em></td></tr>
 </tbody></table></div>
 </div></section>
 </div></body></html>
