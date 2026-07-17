@@ -1,24 +1,30 @@
-<h2>Темы курса:</h2>
-<table border="1">
-	<tr>
-		<th>№</th>
-		<th>Тема: Основы Flask-SQLAlchemy. Работа с базами данных в Flask</th>
-	</tr>
-	<tr>
-		<td>1</td>
-		<td>Основы Flask-SQLAlchemy</td>
-	</tr>
-	<tr>
-		<td>2</td>
-		<td>Основы Flask-Migrate</td>
-	</tr>
-	<tr>
-		<td>3</td>
-		<td>Один ко многим</td>
-	</tr>
-	<tr>
-	<tr>
-		<td>4</td>
-		<td>Многие ко многим</td>
-	</tr>
-</table>
+<h2>Добавить новую заметку</h2>
+<form method="POST" action="{{ url_for('add_note') }}">
+    <label>Заголовок:</label>
+    <input type="text" name="title" required>
+
+    <label>Подзаголовок:</label>
+    <input type="text" name="subtitle">
+
+    <label>Текст:</label>
+    <textarea name="text" required></textarea>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<h2>Записи в дневнике:</h2>
+{% if notes %}
+    <ul>
+    {% for note in notes %}
+        <li>
+            <h3>{{ note.title }}</h3>
+            {% if note.subtitle %}
+                <h4>{{ note.subtitle }}</h4>
+            {% endif %}
+            <p>{{ note.text }}</p>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Записей пока нет.</p>
+{% endif %}
