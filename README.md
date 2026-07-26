@@ -1,159 +1,178 @@
- -- Установка и запуск
-1. Создание виртуального окружения
-Bash
-python -m venv venv
-Активация виртуального окружения:
+# 🐍 Личный блог на Flask — авторизация пользователей
 
-Windows (cmd):
+Учебный проект на фреймворке **Flask** с использованием **SQLAlchemy** и **Flask-Migrate**.
+Реализована система регистрации и входа пользователей, генерация токена сессии
+и проверка срока его действия с автоматическим перенаправлением на страницу входа.
 
-DOS
-venv\\Scripts\\activate.bat
-Windows (PowerShell):
+---
 
-PowerShell
-.\\venv\\Scripts\\Activate.ps1
-Linux / macOS:
+## 🧰 Стек технологий
 
-Bash
-source venv/bin/activate
-2. Установка зависимостей
-Bash
-pip install Flask Flask-SQLAlchemy
-3. Запуск приложения
-Bash
-python main.py
-Приложение будет доступно по адресу: http://127.0.0.1:5000/. (Также базу данных можно просматривать с помощью DB Browser for SQLite).
+- **Python 3.14**
+- **Flask** — веб-фреймворк
+- **Flask-SQLAlchemy** — ORM для работы с БД
+- **Flask-Migrate** — миграции схемы БД (Alembic)
+- **SQLite** — база данных (`instance/flask.db`)
+- **Jinja2** — шаблонизатор
+- **secrets** — криптографически стойкая генерация токенов
 
-4. Просмотр структуры БД
-Для генерации страницы просмотра структуры БД запустите:
+---
 
-Bash
-python view_db_tables.py
-Структура Базы Данных
-Таблица User
-id (Integer, Primary Key)
+## ✨ Функционал (соответствие заданию)
 
-username (String(64), Unique, Not Null)
+| №  | Требование                                                | Статус |
+|----|-----------------------------------------------------------|:------:|
+| 01 | Страница `/home` с двумя кнопками — *Регистрация* и *Логин* | ✅ |
+| 02 | Страница `/register` с формой (логин, email, пароль)        | ✅ |
+| 03 | Страница `/login` с формой (логин, пароль)                  | ✅ |
+| 04 | Модель `User` с колонками `id`, `username`, `email`, `password` | ✅ |
+| 05 | Миграция базы данных                                        | ✅ |
+| 06 | Работа `/register` — добавление пользователя в БД           | ✅ |
+| 07 | Работа `/login` — проверка данных и редирект на основную страницу | ✅ |
+| 08 | Генерация токена для каждого пользователя                   | ✅ |
+| 09 | Проверка срока действия токена + редирект на `/login`       | ✅ |
 
-email (String(128), Unique, Not Null)
+---
 
-Таблица Note
-id (Integer, Primary Key)
+## 🗂 Структура проекта
 
-title (String(100), Not Null)
-
-text (Text, Not Null)
-"""
-
-with open("README.md", "w", encoding="utf-8") as f:
-f.write(content)
-
-print("File generated successfully.")
-
-
-```text?code_stdout&code_event_index=1
-File generated successfully.
-
-Your Markdown file is ready
-Значок MD-файла
-README
- MD 
-Открыть
-
-Я создал файл README.md на основе предоставленной информации о проекте. В нем подробно описана структура папок и файлов, описаны доступные маршруты приложения Flask, а также включены инструкции по созданию и активации виртуального окружения (для различных ОС), установке необходимых зависимостей (Flask и Flask-SQLAlchemy) и запуску приложения. Дополнительно добавлено описание схемы базы данных с таблицами User и Note и скрипта для просмотра структуры БД.  
-ZIP
-Ещё 4
-
-
-
-
-Gemini – это ИИ. Он может ошибаться, в том числе давать неверную информацию о людях. Gemini и ваша конфиденциальностьОткроется в новом окне
-
-
-# Python Project: Flask & SQLAlchemy
-
-Этот проект представляет собой веб-приложение на базе **Flask**, использующее **SQLAlchemy ORM** для работы с базой данных **SQLite**.
-
-## Функционал
-1. **Приложение Flask**:
-   - Главная страница (`/`)
-   - Страница со списком заметок (`/notes`)
-   - Форма добавления новой заметки (`/add_note`)
-2. **База данных (SQLite & SQLAlchemy)**:
-   - Таблица `User` (`id`, `username`, `email`)
-   - Таблица `Note` (`id`, `title`, `text`)
-3. **Просмотр БД (`view_db_tables.py`)**:
-   - Читает SQLite-БД из `instance/flask.db` (используя `sqlite_master` и `PRAGMA table_info`).
-   - Отображает информацию о колонках (PK, Not Null и т.д.).
-   - Использует HTML-шаблон с Bootstrap (`instance/db_view.html`).
-
-## Структура проекта
 ```text
 tema_4_Python_project_Flask_SQLAlchemy/
-├── main.py                    # Приложение Flask
-├── view_db_tables.py          # Утилита для просмотра БД
+│
+├── main.py                 # точка входа, маршруты, модель User, декоратор токена
+├── requirements.txt        # зависимости
+├── .gitignore              # игнор .venv, instance/, __pycache__ и т.п.
+├── README.md
+│
 ├── instance/
-│   └── flask.db               # База данных SQLite
+│   └── flask.db            # SQLite-база (создаётся автоматически)
+│
+├── migrations/             # миграции Alembic (Flask-Migrate)
+│   └── versions/
+│
 ├── static/
 │   ├── css/
-│   │   └── index.css          # Стили
-│   └── img/                   # Изображения
-├── templates/                 # HTML-шаблоны Flask (Jinja2)
-│   ├── index.html             # Главная страница
-│   ├── notes.html             # Страница заметок
-│   └── programmer_diary.html  # Дневник программиста
-└── README.md                  # Описание проекта
+│   │   └── index.css
+│   └── img/
+│
+└── templates/
+    ├── base.html           # базовый шаблон (навигация + flash-сообщения)
+    ├── home.html           # стартовая страница с 2 кнопками
+    ├── register.html       # форма регистрации
+    ├── login.html          # форма входа
+    └── main.html           # защищённая основная страница
 ```
 
-## Установка и запуск
+---
 
-### 1. Создание виртуального окружения
-```bash
-python -m venv venv
+## 🗄 Модель базы данных
+
+```python
+class User(db.Model):
+    id       = db.Column(db.Integer,     primary_key=True)
+    username = db.Column(db.String(80),  unique=True, nullable=False)
+    email    = db.Column(db.String(120), unique=True, nullable=False)
+    password = db.Column(db.String(120), nullable=False)
 ```
 
-**Активация виртуального окружения:**
-* **Windows (cmd):**
-  ```cmd
-  venv\Scripts\activate.bat
-  ```
-* **Windows (PowerShell):**
-  ```powershell
-  .\venv\Scripts\Activate.ps1
-  ```
-* **Linux / macOS:**
-  ```bash
-  source venv/bin/activate
-  ```
+---
 
-### 2. Установка зависимостей
+## 🔐 Как работает авторизация и токен
+
+1. При успешном входе на `/login` сервер генерирует токен:
+   ```python
+   session['token'] = secrets.token_hex(16)
+   session['token_expiration'] = time.time() + 3600   # время жизни — 1 час
+   ```
+2. Защищённые маршруты обёрнуты декоратором `@token_required`,
+   который при каждом запросе сверяет текущее время с `token_expiration`.
+3. Если токен отсутствует или просрочен — сессия очищается,
+   выводится flash-сообщение и происходит редирект на `/login`.
+
+---
+
+##  Маршруты
+
+| Метод       | URL          | Защита | Описание                                  |
+|-------------|--------------|:------:|-------------------------------------------|
+| `GET`       | `/home`      |   —    | Стартовая страница с кнопками             |
+| `GET, POST` | `/register`  |   —    | Регистрация нового пользователя           |
+| `GET, POST` | `/login`     |   —    | Вход и выдача токена                      |
+| `GET`       | `/` , `/main`|  ✅    | Основная страница (требует валидный токен)|
+| `GET`       | `/logout`    |   —    | Выход и очистка сессии                    |
+
+---
+
+## 🚀 Установка и запуск
+
+### 1. Клонируйте репозиторий
 ```bash
-pip install Flask Flask-SQLAlchemy
+git clone https://github.com/jgtans/tema_4_Python_project_Flask_SQLAlchemy.git
+cd tema_4_Python_project_Flask_SQLAlchemy
 ```
 
-### 3. Запуск приложения
+### 2. Создайте виртуальное окружение и активируйте его
 ```bash
+# Windows
+python -m venv .venv
+.venv\Scripts\activate
+
+# Linux / macOS
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Установите зависимости
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Укажите переменную окружения `FLASK_APP`
+
+> ⚠️ Команда зависит от оболочки:
+
+| Оболочка              | Команда                          |
+|-----------------------|----------------------------------|
+| Linux / macOS (bash)  | `export FLASK_APP=main.py`       |
+| Windows **CMD**       | `set FLASK_APP=main.py`          |
+| Windows **PowerShell**| `$env:FLASK_APP = "main.py"`     |
+
+
+### 5. Примените миграции базы данных
+```bash
+flask db upgrade
+```
+> Если папки `migrations/` ещё нет (чистый клон без миграций), выполните один раз:
+> ```bash
+> flask db init
+> flask db migrate -m "init User model"
+> flask db upgrade
+> ```
+
+### 6. Запустите сервер
+```bash
+flask run
+# или
 python main.py
 ```
-Приложение будет доступно по адресу: `http://127.0.0.1:5000/`. (Также базу данных можно просматривать с помощью DB Browser for SQLite).
+Откройте в браузере: <http://127.0.0.1:5000/home>
 
-### 4. Просмотр структуры БД
-Для генерации страницы просмотра структуры БД запустите:
-```bash
-python view_db_tables.py
+---
+
+## 🧪 Сценарий проверки
+
+1. Перейти на `/home` → увидеть две кнопки.
+2. Нажать **Регистрация** → заполнить форму → пользователь появляется в таблице `user`.
+3. Нажать **Логин** → ввести данные → редирект на основную страницу, токен создан.
+4. Открыть `/logout` → сессия очищена.
+5. Попытка зайти на `/` без входа (или после истечения токена) → редирект на `/login`.
+
+---
+
+## 📝 Зависимости (`requirements.txt`)
+
+```text
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
 ```
-
-## Структура Базы Данных
-
-### Таблица `User`
-* `id` (Integer, Primary Key)
-* `username` (String(64), Unique, Not Null)
-* `email` (String(128), Unique, Not Null)
-
-### Таблица `Note`
-* `id` (Integer, Primary Key)
-* `title` (String(100), Not Null)
-* `text` (Text, Not Null)
-README.md
-README.md
-Загрузка объекта "README.md".Показан объект "README.md".
