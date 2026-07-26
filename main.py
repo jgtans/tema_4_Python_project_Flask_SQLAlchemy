@@ -91,7 +91,6 @@ def login():
         else:
             flash('Неверный логин или пароль!')
             return redirect(url_for('login'))
-
     return render_template('login.html')
 
 
