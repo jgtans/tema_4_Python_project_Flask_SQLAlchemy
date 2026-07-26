@@ -14,7 +14,7 @@ db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
 
-# --- 04. Модель User с колонками id, username, email, password ---
+# Модель User с колонками id, username, email, password
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
@@ -22,7 +22,7 @@ class User(db.Model):
     password = db.Column(db.String(120), nullable=False)
 
 
-# --- 09. Декоратор для проверки срока действия токена ---
+# Декоратор для проверки срока действия токена
 def token_required(f):
     @wraps(f)
     def decorated(*args, **kwargs):
@@ -40,13 +40,13 @@ def token_required(f):
     return decorated
 
 
-# --- 01. Страница /home с 2 кнопками (K2) ---
+# Страница /home с 2 кнопками
 @app.route('/home')
 def home():
     return render_template('home.html')
 
 
-# --- 02, 06. Страница /register (K3) ---
+# Страница /register
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
@@ -72,7 +72,7 @@ def register():
     return render_template('register.html')
 
 
-# --- 03, 07, 08. Страница /login (K3, K4) ---
+# Страница /login
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -94,7 +94,7 @@ def login():
     return render_template('login.html')
 
 
-# --- Основная защищенная страница ---
+# Основная защищенная страница
 @app.route('/')
 @app.route('/main')
 @token_required
